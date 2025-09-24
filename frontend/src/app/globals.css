@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  /* Neumorphism Base Colors */
+  --neu-base: #e0e5ec;
+  --neu-dark: #a3b1c6;
+  --neu-light: #ffffff;
+  --neu-accent: #00ffff;
+  --neu-success: #00ff88;
+  --neu-warning: #ff6b9d;
+  
+  /* Cosmic Dark Theme */
+  --cosmic-dark: #0a0a0f;
+  --cosmic-blue: #1a1a3e;
+  --cosmic-purple: #2d1b69;
+  --cosmic-teal: #0d4f4f;
+  
+  /* Legacy variables */
+  --background: var(--neu-base);
+  --foreground: #334155;
+}
+
+@theme inline {
+  /* Neumorphism Colors */
+  --color-neu-base: #e0e5ec;
+  --color-neu-dark: #a3b1c6;
+  --color-neu-light: #ffffff;
+  --color-neu-accent: #00ffff;
+  --color-neu-success: #00ff88;
+  --color-neu-warning: #ff6b9d;
+  
+  /* Cosmic Colors */
+  --color-cosmic-dark: #0a0a0f;
+  --color-cosmic-blue: #1a1a3e;
+  --color-cosmic-purple: #2d1b69;
+  --color-cosmic-teal: #0d4f4f;
+  
+  /* Data Colors */
+  --color-data-gray-100: #f8fafc;
+  --color-data-gray-200: #e2e8f0;
+  --color-data-gray-300: #cbd5e1;
+  --color-data-gray-400: #94a3b8;
+  --color-data-gray-500: #64748b;
+  --color-data-gray-600: #475569;
+  --color-data-gray-700: #334155;
+  --color-data-gray-800: #1e293b;
+  --color-data-gray-900: #0f172a;
+  
+  /* Shadows */
+  --shadow-neu-inset: inset -5px -5px 10px #ffffff, inset 5px 5px 10px #a3b1c6;
+  --shadow-neu-outset: -5px -5px 10px #ffffff, 5px 5px 10px #a3b1c6;
+  --shadow-neu-flat: inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 0 1px rgba(163,177,198,0.1);
+  --shadow-cosmic-glow: 0 0 20px rgba(0,255,255,0.3), 0 0 40px rgba(0,255,255,0.1);
+  --shadow-cosmic-card: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+  
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Legacy */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--cosmic-dark);
+    --foreground: #e2e8f0;
+  }
+}
+
+/* Base Styles */
+body {
+  background: linear-gradient(135deg, var(--cosmic-dark) 0%, var(--cosmic-blue) 50%, var(--cosmic-purple) 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Neumorphism Utilities */
+.neu-card {
+  background: var(--neu-base);
+  box-shadow: var(--shadow-neu-outset);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.neu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: -8px -8px 16px #ffffff, 8px 8px 16px #a3b1c6;
+}
+
+.neu-pressed {
+  background: var(--neu-base);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: 12px;
+}
+
+.neu-flat {
+  background: var(--neu-base);
+  box-shadow: var(--shadow-neu-flat);
+  border-radius: 8px;
+}
+
+/* Cosmic Theme Components */
+.cosmic-card {
+  background: rgba(26, 26, 62, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-cosmic-card);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.cosmic-card:hover {
+  background: rgba(26, 26, 62, 0.8);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-4px);
+}
+
+.cosmic-glow {
+  position: relative;
+}
+
+.cosmic-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--neu-accent), var(--neu-success));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  filter: blur(10px);
+}
+
+.cosmic-glow:hover::before {
+  opacity: 0.3;
+}
+
+/* Data Visualization Styles */
+.chart-tooltip {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(0,255,255,0.2); }
+  100% { box-shadow: 0 0 20px rgba(0,255,255,0.8); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+/* Loading Skeleton */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 2s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cosmic-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neu-accent), var(--neu-success));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neu-success), var(--neu-accent));
+}
+
+/* Focus States */
+.focus-neu:focus {
+  outline: none;
+  box-shadow: var(--shadow-neu-inset), 0 0 0 3px rgba(0, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .neu-card {
+    border-radius: 8px;
+    box-shadow: -3px -3px 6px #ffffff, 3px 3px 6px #a3b1c6;
+  }
+  
+  .cosmic-card {
+    border-radius: 12px;
+  }
+}
