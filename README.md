@@ -123,9 +123,18 @@ npm install
 ```
 
 ### Environment Variables
+
+1. Copy the example environment file:
+```bash
+cp backend/.env.example backend/.env
 ```
-GROQ_API_KEY=your_groq_api_key_here
+
+2. Add your Groq API key to `backend/.env`:
+```env
+GROQ_API_KEY=your_actual_groq_api_key_here
 ```
+
+**Get your Groq API key from: https://console.groq.com/keys**
 
 ### Running the Application
 
