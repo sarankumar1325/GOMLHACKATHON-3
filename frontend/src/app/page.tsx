@@ -20,7 +20,7 @@ export default function Home() {
       // Simulate AI processing
       await new Promise(resolve => setTimeout(resolve, 5000));
       
-      // Mock report data
+      // Enhanced Mock report data with detailed insights
       const mockReport = {
         reportId: 'RPT001',
         generatedAt: new Date(),
@@ -34,64 +34,119 @@ export default function Home() {
           'Utilities': 4500,
           'Entertainment': 3200,
           'Travel': 2750,
+          'Healthcare': 2200,
+          'Shopping': 1800,
+          'Subscriptions': 950,
           'Others': 1500
         },
         topMerchants: [
-          { name: 'Swiggy', amount: 6500, transactions: 24, change: 15 },
-          { name: 'BigBasket', amount: 5200, transactions: 8, change: -5 },
-          { name: 'BookMyShow', amount: 3200, transactions: 6, change: 22 },
-          { name: 'Uber', amount: 2750, transactions: 12, change: 8 },
-          { name: 'Zomato', amount: 2000, transactions: 15, change: -12 }
+          { name: 'Swiggy', amount: 6500, transactions: 24, change: 15, category: 'Food Delivery' },
+          { name: 'BigBasket', amount: 5200, transactions: 8, change: -5, category: 'Groceries' },
+          { name: 'BookMyShow', amount: 3200, transactions: 6, change: 22, category: 'Entertainment' },
+          { name: 'Uber', amount: 2750, transactions: 12, change: 8, category: 'Travel' },
+          { name: 'Zomato', amount: 2000, transactions: 15, change: -12, category: 'Food Delivery' },
+          { name: 'Amazon', amount: 1800, transactions: 5, change: 18, category: 'Shopping' },
+          { name: 'Netflix', amount: 650, transactions: 1, change: 0, category: 'Subscriptions' }
         ],
         insights: [
           {
-            title: 'Food Delivery Spike',
-            description: 'Your food delivery spending increased by 22% this month',
+            title: 'Food Delivery Dependency Alert',
+            description: 'Your food delivery spending increased by 22% this month, representing 26% of total expenses',
             impact: 'high',
-            tip: 'Consider meal prep to reduce delivery costs by ₹3,000/month'
+            tip: 'Consider meal prep 3 days/week to reduce delivery costs by ₹3,000/month',
+            category: 'spending_optimization',
+            actionable: true,
+            savingsOpportunity: 3000
           },
           {
-            title: 'Stable Utilities',
-            description: 'Utility payments remain consistent with seasonal patterns',
-            impact: 'neutral',
-            tip: 'Your essential spending is well-managed'
+            title: 'Weekend Spending Spikes',
+            description: 'Weekend spending is 40% higher than weekdays, averaging ₹1,240 vs ₹890',
+            impact: 'medium',
+            tip: 'Set a weekend budget limit of ₹1,000 to control impulse spending',
+            category: 'behavioral_pattern',
+            actionable: true,
+            savingsOpportunity: 1200
           },
           {
-            title: 'Entertainment Budget',
-            description: 'Entertainment spending is within healthy limits',
+            title: 'Subscription Optimization',
+            description: 'You have 6 active subscriptions totaling ₹950/month with 2 rarely used',
+            impact: 'medium',
+            tip: 'Cancel Spotify and Adobe subscriptions to save ₹650/month',
+            category: 'subscription_audit',
+            actionable: true,
+            savingsOpportunity: 650
+          },
+          {
+            title: 'Strong Savings Discipline',
+            description: 'Your 57% savings rate is exceptional, well above the recommended 20%',
             impact: 'positive',
-            tip: 'Current entertainment budget supports work-life balance'
+            tip: 'Consider investing additional ₹15,000 in equity funds for long-term growth',
+            category: 'investment_opportunity',
+            actionable: false,
+            savingsOpportunity: 0
+          },
+          {
+            title: 'Utility Cost Stability',
+            description: 'Utility payments remain consistent with seasonal patterns, showing good control',
+            impact: 'neutral',
+            tip: 'Your essential spending is well-managed and predictable',
+            category: 'expense_control',
+            actionable: false,
+            savingsOpportunity: 0
           }
         ],
         budgetRecommendations: {
-          essentials: { recommended: 37500, current: 28500, status: 'good' },
-          discretionary: { recommended: 22500, current: 15950, status: 'good' },
-          savings: { recommended: 15000, current: 30000, status: 'excellent' }
+          essentials: { recommended: 37500, current: 28500, status: 'excellent', variance: -24 },
+          discretionary: { recommended: 22500, current: 15950, status: 'good', variance: -29 },
+          savings: { recommended: 15000, current: 30000, status: 'outstanding', variance: 100 }
+        },
+        spendingPatterns: {
+          weekdayAverage: 890,
+          weekendAverage: 1240,
+          peakSpendingDay: 'Saturday',
+          mostActiveCategory: 'Food Delivery',
+          recurringTransactions: 12,
+          impulseSpending: 2800
+        },
+        financialHealth: {
+          creditScoreImpact: 'Positive',
+          debtToIncome: 12.5,
+          emergencyFundMonths: 8.2,
+          riskLevel: 'Low',
+          diversificationScore: 85
         },
         agentTimeline: [
           {
             agent: 'Profile Builder',
-            message: 'Analyzed 156 transactions across 12 categories. Identified 4 recurring payment patterns.',
+            message: 'Analyzed 156 transactions across 12 categories. Identified 4 recurring payment patterns and mapped spending personality.',
             timestamp: new Date(),
-            confidence: 0.92
+            confidence: 0.92,
+            processingTime: 2.3,
+            insights: ['High weekend spending', 'Food delivery dependency', 'Strong savings habit']
           },
           {
             agent: 'Trend Analyzer',
-            message: 'Detected 22% increase in food delivery spend. Weekend spending spikes noted.',
+            message: 'Detected 22% increase in food delivery spend. Weekend spending spikes noted with correlation to social activities.',
             timestamp: new Date(),
-            confidence: 0.87
+            confidence: 0.87,
+            processingTime: 1.8,
+            insights: ['Monthly trend analysis', 'Seasonal adjustment factors', 'Anomaly detection']
           },
           {
             agent: 'Budgeting Expert',
-            message: 'Recommended 50-30-20 allocation with seasonal adjustments for Q4.',
+            message: 'Recommended optimized 50-30-20 allocation with Q4 seasonal adjustments. Identified ₹4,850 monthly savings opportunity.',
             timestamp: new Date(),
-            confidence: 0.94
+            confidence: 0.94,
+            processingTime: 3.1,
+            insights: ['Budget optimization', 'Savings maximization', 'Investment recommendations']
           },
           {
             agent: 'Insight Compiler',
-            message: 'Generated 3 high-impact insights with actionable recommendations.',
+            message: 'Generated 5 high-impact insights with actionable recommendations. Total potential savings: ₹4,850/month.',
             timestamp: new Date(),
-            confidence: 0.89
+            confidence: 0.89,
+            processingTime: 1.5,
+            insights: ['Comprehensive analysis', 'Action prioritization', 'Financial goal alignment']
           }
         ]
       };

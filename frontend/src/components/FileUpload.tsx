@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, Upload, File, CheckCircle, AlertCircle, Zap } from 'lucide-react';
 
 interface FileUploadProps {
   onFileUpload: (file: File) => void;
@@ -10,16 +12,41 @@ interface FileUploadProps {
 const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, onBack }) => {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    processFile(file);
+  };
+
+  const processFile = (file: File | null) => {
     if (file) {
       setUploadedFile(file);
-      // Simulate processing
       setIsProcessing(true);
       setTimeout(() => {
         setIsProcessing(false);
       }, 2000);
+    }
+  };
+
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    
+    const files = e.dataTransfer.files;
+    if (files && files[0]) {
+      processFile(files[0]);
     }
   };
 
@@ -30,59 +57,92 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, onBack }) => {
   };
 
   return (
-    <div className="bg-gray-800 p-8 rounded-lg max-w-4xl mx-auto">
+    <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <button
-          className="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded transition-colors"
-          onClick={onBack}
-        >
-          ← Back
-        </button>
-        
-        <h1 className="text-2xl font-bold text-white">
-          Upload UPI Transaction Data
-        </h1>
-        
-        <div className="w-20" /> {/* Spacer */}
-      </div>
-
-      {!uploadedFile ? (
-        /* File Upload Zone */
-        <div className="border-2 border-dashed border-gray-600 rounded-2xl p-12 text-center">
-          <div className="text-6xl mb-6">📤</div>
-          
-          <h3 className="text-xl font-semibold mb-4 text-white">
-            Drag & drop your UPI data
-          </h3>
-          
-          <p className="text-gray-400 mb-6">
-            Support for CSV and XLSX files up to 50MB
-          </p>
-          
-          <input
-            type="file"
-            accept=".csv,.xlsx,.xls"
-            onChange={handleFileChange}
-            className="hidden"
-            id="file-input"
-          />
-          <label
-            htmlFor="file-input"
-            className="bg-blue-600 hover:bg-blue-700 px-6 py-3 font-semibold text-white rounded cursor-pointer transition-colors inline-block"
+      <div className="bg-gray-50 px-8 py-6 border-b border-gray-100">
+        <div className="flex items-center justify-between">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 font-medium"
+            onClick={onBack}
           >
-            Choose File
-          </label>
+            <ArrowLeft className="w-5 h-5" />
+            <span>Back</span>
+          </motion.button>
           
-          {/* Supported formats */}
-          <div className="mt-8 flex justify-center space-x-4">
-            {['CSV', 'XLSX', 'XLS'].map((format) => (
-              <div key={format} className="bg-gray-700 px-3 py-1 text-sm font-mono text-gray-300 rounded">
-                {format}
-              </div>
-            ))}
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-900">
+              Upload Transaction Data
+            </h1>
+            <p className="text-gray-600 text-sm mt-1">CSV or XLSX files up to 50MB</p>
           </div>
+          
+          <div className="w-20" />
         </div>
+      </div>
+      
+      <div className="p-8">
+
+        {!uploadedFile ? (
+          /* File Upload Zone */
+          <motion.div
+            onDragEnter={handleDrag}
+            onDragLeave={handleDrag}
+            onDragOver={handleDrag}
+            onDrop={handleDrop}
+            className={`
+              border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-300 cursor-pointer
+              ${
+                dragActive 
+                  ? 'border-indigo-400 bg-indigo-50 scale-105' 
+                  : 'border-gray-300 hover:border-indigo-300 hover:bg-gray-50'
+              }
+            `}
+          >
+            <motion.div
+              animate={{
+                scale: dragActive ? 1.1 : 1,
+                rotate: dragActive ? 5 : 0
+              }}
+              className="mb-6"
+            >
+              <Upload className="w-16 h-16 mx-auto text-indigo-500" />
+            </motion.div>
+            
+            <h3 className="text-2xl font-semibold mb-4 text-gray-900">
+              {dragActive ? 'Drop your file here' : 'Upload your UPI data'}
+            </h3>
+            
+            <p className="text-gray-600 mb-8">
+              Drag and drop your CSV or XLSX file, or click to browse
+            </p>
+            
+            <input
+              type="file"
+              accept=".csv,.xlsx,.xls"
+              onChange={handleFileChange}
+              className="hidden"
+              id="file-input"
+            />
+            <motion.label
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              htmlFor="file-input"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-semibold cursor-pointer transition-colors inline-block shadow-sm"
+            >
+              Choose File
+            </motion.label>
+            
+            {/* Supported formats */}
+            <div className="mt-8 flex justify-center space-x-3">
+              {['CSV', 'XLSX', 'XLS'].map((format) => (
+                <div key={format} className="bg-gray-100 text-gray-700 px-3 py-1 text-xs font-medium rounded-full">
+                  {format}
+                </div>
+              ))}
+            </div>
+          </motion.div>
       ) : (
         /* File Processing & Preview */
         <div className="space-y-6">
